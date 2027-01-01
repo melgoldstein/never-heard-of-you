@@ -1,0 +1,100 @@
+{
+ "drawn on": "2026-12-29",
+ "numbers asked": 103998,
+ "people": 2000,
+ "questions": 2000,
+ "right answer is in the list": 0.633,
+ "players": {
+  "always the most common answer": {
+   "questions": 2000,
+   "score": 0.004,
+   "known": -0.002165057809203845,
+   "error": 0.0014413155321650753,
+   "times": 0.6488179225227021,
+   "sure": 0.2710843554677701,
+   "left_out": 0.0,
+   "only luck": 0.27424530295484056
+  },
+  "neighbour in a dictionary": {
+   "questions": 1998,
+   "score": 0.008,
+   "known": -0.0006525276373415231,
+   "error": 0.0021535519738908994,
+   "times": 0.9200337221888771,
+   "sure": 0.51739447354067,
+   "left_out": 0.0010000000000000009,
+   "only luck": 0.8517496522094963
+  },
+  "neighbour in a rhyming dictionary": {
+   "questions": 1998,
+   "score": 0.0115,
+   "known": -0.0007514620290219233,
+   "error": 0.0026340473029875505,
+   "times": 0.9332743863134015,
+   "sure": 0.5808763453675583,
+   "left_out": 0.0010000000000000009,
+   "only luck": 0.8643972345952768
+  },
+  "vote of the 50 most similar names": {
+   "questions": 1996,
+   "score": 0.0215,
+   "known": -0.008669241866094236,
+   "error": 0.003727040289310123,
+   "times": 0.7082176050961878,
+   "sure": 0.520877088334249,
+   "left_out": 0.0020000000000000018,
+   "only luck": 0.035072300020393805
+  },
+  "best guess of our guesser": {
+   "questions": 1992,
+   "score": 0.0705,
+   "known": -0.015257222501271471,
+   "error": 0.006676820217775055,
+   "times": 0.8205799698506762,
+   "sure": 0.6986872317657443,
+   "left_out": 0.0040000000000000036,
+   "only luck": 0.043881820891259665
+  },
+  "five random guesses of our guesser": {
+   "questions": 1998,
+   "score": 0.0201,
+   "known": -0.004358321736075469,
+   "error": 0.002142010757044089,
+   "times": 0.8159309144910593,
+   "sure": 0.6812692123159679,
+   "left_out": 0.0024999999999999467
+  }
+ },
+ "planted players": {
+  "always the most common answer": {
+   "raw score": 0.10366249999999992,
+   "one chance level for all": 0.10006275100401578,
+   "the letters": 0.09812345559620413
+  },
+  "neighbour in a dictionary": {
+   "raw score": 0.10720000000000007,
+   "one chance level for all": 0.10361445783132561,
+   "the letters": 0.09948196191646064
+  },
+  "neighbour in a rhyming dictionary": {
+   "raw score": 0.11042999999999999,
+   "one chance level for all": 0.10685742971887535,
+   "the letters": 0.09948444805126258
+  },
+  "vote of the 50 most similar names": {
+   "raw score": 0.11937249999999977,
+   "one chance level for all": 0.11583584337349376,
+   "the letters": 0.09242647923111916
+  },
+  "best guess of our guesser": {
+   "raw score": 0.16353750000000009,
+   "one chance level for all": 0.16017821285140565,
+   "the letters": 0.08664011712652864
+  }
+ },
+ "marks of PLAN.md": {
+  "1 the chance level is right": true,
+  "2 knowledge comes back": true,
+  "3 the simple way is worse where it matters": true
+ }
+}

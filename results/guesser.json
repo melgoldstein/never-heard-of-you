@@ -1,0 +1,21 @@
+{
+ "kind": "place_of_birth",
+ "learned from": 832560,
+ "left out because the exam has that name": 569,
+ "letter groups": 63517,
+ "answers": 5514,
+ "least things behind a group": 100,
+ "least things behind an answer": 20,
+ "never seen": {
+  "bits": 6.822025775909424,
+  "first guess right": 0.0738999992609024,
+  "it expects": 0.06662261486053467,
+  "among the first five": 0.1621999889612198
+ },
+ "seen in training": {
+  "bits": 6.457610130310059,
+  "first guess right": 0.0876999944448471,
+  "it expects": 0.06841341406106949,
+  "among the first five": 0.1931999921798706
+ }
+}
