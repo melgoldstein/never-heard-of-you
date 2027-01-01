@@ -1,0 +1,18 @@
+never-heard-of-you
+Copyright (c) 2026 Mel Goldstein, MIT licence (see LICENSE)
+
+This repository contains material made from other people's data:
+
+* src/never_heard_of_you/birthplaces.npz, and the same numbers in page.html, were computed from Wikidata5M:
+  - the facts: https://doi.org/10.5281/zenodo.5546383, by Xiaozhi Wang, Tianyu Gao, Zhaocheng Zhu, Zhengyan Zhang, Zhiyuan Liu, Juanzi Li and Jian Tang,
+    licence Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/;
+  - the names: the alias file of the same dataset, from https://huggingface.co/datasets/intfloat/wikidata5m. That page states no licence.
+    The file lists labels and aliases of Wikidata, whose data are CC0.
+  Changes: only the birthplaces were used; names were cut into groups of letters; the result holds statistics about these groups and no list of people.
+* Names, countries and positions of places in places.json and page.html come from Wikidata, https://www.wikidata.org (CC0).
+* The outlines of the continents in page.html were made from Natural Earth, https://www.naturalearthdata.com (public domain).
+
+The numbers in results/helm.json were counted from answers that Stanford's HELM project published at https://crfm.stanford.edu/helm/classic/.
+Those answers are not part of this repository.
+
+This repository names authors of data and papers, as their licences ask. It holds no name of a person from the data. The names on the page and in the examples are made up.
