@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never heard of you</title>
+<style>
+:root { --ground: #f4f1ea; --ink: #1d2433; --soft: #5b6475; --line: #d8d2c4; --luck: #b4aea0; --known: #b8480f; --card: #fffdf8; --night: #0b1220; --light: #ffcf7a; }
+@media (prefers-color-scheme: dark) { :root { --ground: #11151d; --ink: #ece7db; --soft: #a3a9b5; --line: #2c3340; --luck: #6a6f7a; --known: #ff9a55; --card: #181d27; --night: #070b14; } }
+* { box-sizing: border-box; }
+body { margin: 0; font-variant-numeric: lining-nums; background: var(--ground); color: var(--ink); font: 17px/1.5 Georgia, "Times New Roman", serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 20px 60px; }
+h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; margin: 0 0 8px; letter-spacing: -.01em; font-weight: 600; }
+h2 { font-size: clamp(23px, 3vw, 32px); line-height: 1.15; margin: 64px 0 8px; font-weight: 600; }
+p { max-width: 68ch; margin: 8px 0; } .soft { color: var(--soft); } small, .small { font-size: 14px; }
+.sky { background: var(--night); color: #f1ead9; padding: 30px 0 22px; }
+.sky .in { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.sky p { color: #b9bfcc; }
+#name { width: 100%; font: 600 clamp(24px, 4vw, 38px)/1.2 Georgia, serif; padding: 10px 14px; margin: 14px 0 6px; color: #fff; background: #141d30; border: 1px solid #35425e; border-radius: 6px; }
+#name:focus-visible, button:focus-visible { outline: 3px solid var(--light); outline-offset: 2px; }
+.sky button { font: 15px Georgia, serif; color: #e9dfc6; background: none; border: 0; border-bottom: 1px dotted #8d8672; margin: 0 14px 4px 0; padding: 2px 0; cursor: pointer; }
+.world { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: end; margin-top: 10px; }
+.world canvas { width: 100%; display: block; aspect-ratio: 360 / 138; }
+#letters { font: 600 24px/1.5 ui-monospace, Consolas, monospace; min-height: 40px; overflow-wrap: anywhere; }
+#letters i { font-style: normal; border-radius: 3px; padding: 1px 1px; }
+ol { list-style: none; margin: 6px 0 0; padding: 0; } ol li { margin: 0 0 7px; } ol b { float: right; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+ol span { display: block; height: 4px; background: var(--light); border-radius: 2px; margin-top: 2px; transition: width .3s; }
+@media (max-width: 800px) { .world { grid-template-columns: minmax(0, 1fr); } }
+.sort button { font: 15px Georgia, serif; padding: 5px 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; border-radius: 5px; margin-right: 6px; }
+.sort button[aria-pressed=true] { background: var(--ink); color: var(--ground); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: lining-nums tabular-nums; }
+th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vertical-align: bottom; }
+td { padding: 2px 8px 2px 0; white-space: nowrap; } td.n, th.n { text-align: right; }
+.wide { overflow-x: auto; } td.bar { width: 60%; min-width: 220px; }
+.bar div { display: flex; height: 13px; } .bar i { height: 100%; } .known { background: var(--known); } .luck { background: var(--luck); }
+.key i { display: inline-block; width: 13px; height: 13px; margin: 0 5px 0 0; vertical-align: -1px; } .key { margin-right: 18px; }
+tr.twin td { font-weight: 700; } tr.twin td:first-child::before { content: "\25B8 "; color: var(--known); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 40px; }
+footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 14px; }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="sky"><div class="in">
+  <h1>I have never heard of you.</h1>
+  <p>But names have letters. Type any name, and I guess where this person was born.</p>
+  <input id="name" autocomplete="off" spellcheck="false" maxlength="80" aria-label="A name">
+  <div id="try"></div>
+  <div class="world">
+    <canvas id="map" role="img" aria-label="Map of the world. The brighter a place, the more likely the guess."></canvas>
+    <div>
+      <div id="letters" aria-hidden="true"></div>
+      <div class="small" style="color:#b9bfcc">Bright letters speak for the first guess.</div>
+      <ol id="best" aria-live="polite"></ol>
+    </div>
+  </div>
+  <p class="small">What you type stays on this page. <span id="inside"></span></p>
+</div></div>
+<main>
+  <h2 id="headline"></h2>
+  <p id="twins"></p>
+  <p class="soft">An AI model can name your birthplace because it knows you, or because your name gives the answer away. School exams with choices
+  take lucky guesses out of the score: with four choices, a wrong answer costs a third of a point. Here the letters of each name set the price.
+  What is left is what the model knew beyond the name.</p>
+  <p><span class="key"><i class="known"></i>left after the correction</span><span class="key"><i class="luck"></i>the letters explain this</span></p>
+  <div class="sort" role="group" aria-label="Order"><button id="by-score" aria-pressed="true">by the usual score</button><button id="by-known" aria-pressed="false">by what is left</button></div>
+  <div class="wide"><table id="models"><thead><tr><th>Model</th><th class="n">right</th><th class="n">left</th><th class="n">&plusmn;</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="soft small">&plusmn; is the standard error over the questions. Answers were published by HELM (Stanford) in 2023; many models are from 2020 to 2023.</p>
+  <div class="cards">
+    <section><h2>Is the grey part right?</h2>
+      <p>These players see a name and know nobody, so nothing may be left of their score. They took an exam about a new crowd: 2,000 people drawn at random after all settings were fixed.</p>
+      <div class="wide"><table id="players"><thead><tr><th>Player</th><th class="n">right</th><th class="n">left</th><th class="n">&plusmn;</th></tr></thead><tbody></tbody></table></div></section>
+    <section><h2>Where it does not work</h2>
+      <p>Other kinds of facts. When a player who knows nothing gets much more right than the guesser expects, the guesser has missed luck.</p>
+      <div class="wide"><table id="kinds"><thead><tr><th>Question</th><th class="n">right</th><th class="n">expected</th></tr></thead><tbody></tbody></table></div></section>
+  </div>
+  <footer class="small soft"><p>The guesser learned from <a href="https://doi.org/10.5281/zenodo.5546383">Wikidata5M</a> by Xiaozhi Wang and others
+  (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); inside are only statistics about groups of letters. Places: Wikidata (CC0). Land: Natural Earth (public domain).</p>
+  <p>This page guesses from statistics about names. It is a measuring tool for AI tests and says nothing about a person: do not use it to judge anybody.
+  The code was written by an AI model (Claude).</p></footer>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script id="guesser">
+"use strict";
+// The same steps as letters.py and guesser.py. tests/test_page.py runs this block and compares every number with Python.
+function makeGuesser(data) {
+  const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+  const groups = new Uint32Array(bytes(data.groups).buffer), bias = new Float32Array(bytes(data.bias).buffer);
+  const vectors = new Int8Array(bytes(data.vectors).buffer), answers = new Int8Array(bytes(data.answers).buffer);
+  const scale = data.scale, size = scale.length, count = bias.length, utf8 = new TextEncoder();
+  const plain = { "ß": "ss", "ł": "l", "ø": "o", "đ": "d", "ð": "d", "æ": "ae", "œ": "oe", "ı": "i", "þ": "th", "ħ": "h" };
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? n >>> 1 ^ 0xEDB88320 : n >>> 1; return n >>> 0; });
+  const crc32 = text => { let c = ~0; for (const b of utf8.encode(text)) c = table[(c ^ b) & 255] ^ c >>> 8; return ~c >>> 0; };
+
+  const clean = text => Array.from(text.toLowerCase().replace(/[ßłøđðæœıþħ]/g, c => plain[c]).normalize("NFKD").toLowerCase().replace(/[ßłøđðæœıþħ]/g, c => plain[c]).replace(/\p{Mn}/gu, ""),
+    c => /[\p{L}\p{N}\p{Mc}]/u.test(c) ? c : " ").join("").split(" ").filter(Boolean);
+
+  function find(number) {                     // place of a letter group in the sorted list, or -1
+    let low = 0, high = groups.length;
+    while (low < high) { const middle = low + high >> 1; if (groups[middle] < number) low = middle + 1; else high = middle; }
+    return groups[low] === number ? low : -1;
+  }
+
+  function pieces(words) {                    // all known letter groups with the letters that they cover
+    const found = [];
+    const add = (w, text, from, to) => { const at = find(crc32(text)); if (at >= 0) found.push({ w, from, to, at }); };
+    const word = (w, mark) => {
+      const letters = Array.from(words[w]), framed = ["<", ...letters, ">"];
+      add(w, mark + "#" + words[w], 0, letters.length);
+      for (const n of [2, 3, 4, 5]) for (let i = 0; i + n <= framed.length; i++) add(w, mark + framed.slice(i, i + n).join(""), Math.max(i - 1, 0), Math.min(i + n - 1, letters.length));
+    };
+    words.forEach((_, w) => word(w, ""));
+    if (words.length) word(words.length - 1, "$");
+    return found;
+  }
+
+  function odds(found) {
+    const h = new Float64Array(size), out = new Float64Array(count);
+    for (const { at } of found) for (let d = 0; d < size; d++) h[d] += vectors[at * size + d];
+    for (let d = 0; d < size; d++) h[d] *= scale[d] / Math.max(found.length, 1);
+    let top = -Infinity, sum = 0;
+    for (let k = 0; k < count; k++) { let s = bias[k]; for (let d = 0; d < size; d++) s += h[d] * answers[k * size + d]; out[k] = s; if (s > top) top = s; }
+    for (let k = 0; k < count; k++) sum += out[k] = Math.exp(out[k] - top);
+    return out.map(x => x / sum);
+  }
+
+  const usual = odds([]), middle = new Float64Array(size);
+  for (let k = 0; k < count; k++) for (let d = 0; d < size; d++) middle[d] += usual[k] * answers[k * size + d];
+
+  function reasons(words, found, answer) {    // how strongly each letter speaks for this answer, compared with the average answer
+    const weight = words.map(word => Array.from(word, () => 0));
+    for (const { w, from, to, at } of found) {
+      let s = 0;
+      for (let d = 0; d < size; d++) s += vectors[at * size + d] * scale[d] * (answers[answer * size + d] - middle[d]);
+      for (let i = from; i < to; i++) weight[w][i] += s / found.length / (to - from);
+    }
+    return weight;
+  }
+
+  return name => { const words = clean(name), found = pieces(words), all = odds(found); return { words, odds: all, reasons: answer => reasons(words, found, answer) }; };
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), data = JSON.parse($("data").textContent), look = makeGuesser(data), places = data.places;
+const percent = (x, digits = 1) => (100 * x).toFixed(digits).replace("-", "\u2212") + "%";
+const canvas = $("map"), pen = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let shown = new Float64Array(places.length), aim = shown, from = shown, started = 0;
+
+function draw() {
+  const ratio = devicePixelRatio || 1, width = canvas.clientWidth, height = canvas.clientHeight, f = width / 360;
+  if (canvas.width !== Math.round(width * ratio)) { canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio); }
+  pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+  pen.clearRect(0, 0, width, height);
+  const x = lon => (lon + 180) * f, y = lat => (80 - lat) * f;
+  pen.fillStyle = "#1a2438";
+  for (const ring of data.land) { pen.beginPath(); for (let i = 0; i < ring.length; i += 2) pen.lineTo(x(ring[i]), y(ring[i + 1])); pen.fill(); }
+  const top = Math.max(...shown, 1e-9);
+  pen.globalCompositeOperation = "lighter";
+  places.forEach(([, , lon, lat], k) => {
+    if (lon === null) return;
+    const s = Math.sqrt(shown[k] / top);
+    pen.fillStyle = `rgba(255, 207, 122, ${0.10 + 0.75 * s})`;
+    pen.beginPath(); pen.arc(x(lon), y(lat), 0.7 + 1.6 * s, 0, 7); pen.fill();
+    if (s > 0.25) { pen.fillStyle = `rgba(255, 170, 60, ${0.16 * s})`; pen.beginPath(); pen.arc(x(lon), y(lat), 13 * s, 0, 7); pen.fill(); }
+  });
+  pen.globalCompositeOperation = "source-over";
+}
+function move(now) {
+  const t = still ? 1 : Math.min((now - started) / 350, 1);
+  shown = aim.map((v, k) => from[k] + (v - from[k]) * t);
+  draw();
+  if (t < 1) requestAnimationFrame(move);
+}
+function guess(name) {
+  const { words, odds, reasons } = look(name), list = [...odds.slice(0, -1).keys()].sort((a, b) => odds[b] - odds[a]).slice(0, 5);
+  const weights = reasons(list[0]), most = Math.max(...weights.flat(), 1e-9);
+  $("letters").replaceChildren(...words.flatMap((word, w) => [...Array.from(word, (c, i) => {
+    const letter = document.createElement("i"); letter.textContent = c;
+    letter.style.background = `rgba(255, 176, 64, ${Math.max(0, weights[w][i] / most) * 0.85})`; return letter; }), " "]));
+  $("best").replaceChildren(...list.map(k => {
+    const row = document.createElement("li"), odd = document.createElement("b"), bar = document.createElement("span");
+    odd.textContent = percent(odds[k]); bar.style.width = `${100 * odds[k] / odds[list[0]]}%`;
+    row.append(odd, [...new Set([places[k][0], places[k][1]])].filter(Boolean).join(", "), bar); return row; }));
+  from = shown; aim = odds.slice(0, -1); started = performance.now(); requestAnimationFrame(move);
+}
+$("name").addEventListener("input", e => guess(e.target.value));
+addEventListener("resize", draw);
+$("try").append(...data.names.map(name => { const b = document.createElement("button"); b.textContent = name; b.onclick = () => { $("name").value = name; guess(name); }; return b; }));
+$("inside").textContent = `Inside are ${data.people.groups.toLocaleString("en")} groups of letters and ${places.length.toLocaleString("en")} places. At least ${data.people.least} people share each group, and not one person is stored. The names above are made up.`;
+
+const row = (cells, twin) => { const tr = document.createElement("tr"); if (twin) tr.className = "twin"; tr.append(...cells.map((c, i) => { const td = document.createElement("td");
+  if (c instanceof Node) { td.className = "bar"; td.append(c); } else { td.textContent = c; if (i) td.className = "n"; } return td; })); return tr; };
+const bar = (known, luck, most) => { const d = document.createElement("div"), a = document.createElement("i"), b = document.createElement("i"); a.className = "known"; b.className = "luck";
+  a.style.width = `${100 * Math.max(known, 0) / most}%`; b.style.width = `${100 * Math.min(luck, luck + known) / most}%`; d.append(a, b); return d; };
+const most = Math.max(...data.models.map(m => m.score));
+function list(key) {
+  $("models").tBodies[0].replaceChildren(...[...data.models].sort((a, b) => b[key] - a[key]).map(m =>
+    row([m.name, percent(m.score), percent(m.known), percent(m.error), bar(m.known, m.score - m.known, most)], data.twins.includes(m.name))));
+  $("by-score").setAttribute("aria-pressed", key === "score"); $("by-known").setAttribute("aria-pressed", key === "known");
+}
+$("by-score").onclick = () => list("score"); $("by-known").onclick = () => list("known"); list("score");
+$("headline").textContent = data.headline; $("twins").textContent = data.story;
+$("players").tBodies[0].append(...data.players.map(p => row([p.name, percent(p.score), percent(p.known), percent(p.error)])));
+$("kinds").tBodies[0].append(...data.kinds.map(k => row([k.question, percent(k.score), percent(k.expected)])));
+$("name").value = data.names[0]; guess(data.names[0]);
+</script>
+</body>
+</html>
