@@ -169,7 +169,7 @@ They download the data, cut out who was born where, train the guesser, count, an
 Two things will not come out exactly the same: training on another computer gives slightly other numbers, and Wikidata changes every day, so a new crowd is not the crowd of 29 December 2026.
 
 Tests: `uv run pytest`. They check the correction in made-up worlds where the truth is known, and they compare the page (JavaScript) with the package (Python) for difficult names
-(this one needs Node.js, otherwise it is skipped). Tested on Windows 11 with Python 3.12. Linux: not tested yet.
+(this one needs Node.js, otherwise it is skipped). Tested on Windows 11 with Python 3.12. GitHub runs the tests on Windows and Linux with Python 3.11 and 3.14, and all pass.
 
 ## Honest notes
 
